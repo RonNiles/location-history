@@ -114,7 +114,7 @@ SELECT
   ST_X(rs.location::geometry) AS lng,
   rs.accuracy_m AS acc_m,
   rs.altitude_m AS alt_m,
-  rs.speed_mps  AS spd
+  round((rs.speed_mps * 2.23694)::numeric, 1) AS spd_mph
 FROM raw_signals rs
 WHERE rs.ts >= :'day_start_utc'::timestamptz
   AND rs.ts <  :'day_end_utc'::timestamptz
